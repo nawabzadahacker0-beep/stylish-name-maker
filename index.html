@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* Modern VIP Styling */
         :root {
             --bg-color: #0b0914;
             --card-bg: rgba(255, 255, 255, 0.03);
@@ -39,7 +38,6 @@
             overflow-x: hidden;
         }
 
-        /* Banner Style */
         header {
             text-align: center;
             padding: 50px 20px 30px;
@@ -64,7 +62,6 @@
             text-transform: uppercase;
         }
 
-        /* Container & Input */
         .container {
             max-width: 900px;
             width: 100%;
@@ -95,7 +92,6 @@
             box-shadow: 0 0 15px rgba(243, 156, 18, 0.2), inset 0 2px 4px rgba(0,0,0,0.3);
         }
 
-        /* Results Grid */
         .results-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -177,7 +173,6 @@
             font-size: 0.9rem;
         }
 
-        /* VIP Floating Credit Badge (Footer) */
         footer {
             background: rgba(10, 8, 20, 0.95);
             border-top: 1px solid var(--border-color);
@@ -219,7 +214,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Toast Notification */
         .toast {
             position: fixed;
             bottom: 30px;
@@ -250,7 +244,6 @@
             color: var(--accent-color);
         }
 
-        /* Responsive Design */
         @media (max-width: 600px) {
             .banner-title {
                 font-size: 2.2rem;
@@ -267,32 +260,25 @@
 </head>
 <body>
 
-    <!-- VIP Banner -->
     <header>
         <h1 class="banner-title">Stylish Name Maker</h1>
         <p class="banner-subtitle">👑 Premium VIP Name Generator 👑</p>
     </header>
 
-    <!-- Main Container -->
     <div class="container">
-        <!-- Input Field -->
         <div class="search-box-wrapper">
             <input type="text" id="nameInput" class="search-input" placeholder="Yahan apna naam likhein (e.g. Nawab Zada)..." autocomplete="off" value="Nawab Zada">
         </div>
 
-        <!-- Generated Name Results Grid -->
         <div class="results-grid" id="resultsGrid">
-            <!-- Dynamic items loaded by JS -->
         </div>
     </div>
 
-    <!-- Toast Popup Notification -->
     <div class="toast" id="toast">
         <i class="fas fa-check-circle"></i>
         <span>Name copied successfully!</span>
     </div>
 
-    <!-- Footer with Developer Credit -->
     <footer>
         <div class="dev-badge">
             <i class="fa-solid fa-crown"></i>
@@ -300,12 +286,9 @@
         </div>
     </footer>
 
-    <!-- Name Generation Engine (JavaScript) -->
     <script>
-        // Normal Letters Mapping
         const normalStr = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
         
-        // Font Styles Map
         const fonts = [
             { name: "Script", styled: "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩" },
             { name: "Gothic", styled: "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷𝔄𝔅ℭ𝔇𝔈𝔉𝔊𝔋ℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ" },
@@ -315,7 +298,6 @@
             { name: "Italic", styled: "𝘢𝘣𝘤𝘥𝘦𝖿𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡" }
         ];
 
-        // VIP Symbols Templates
         const decorationTemplates = [
             "★彡 {name} 彡★",
             "꧁༺ {name} ༻꧂",
@@ -348,7 +330,6 @@
             "👿 {name} 👿"
         ];
 
-        // Dynamic mapper that correctly handles unicode values
         function convertToFont(text, targetStyle) {
             const sourceArr = Array.from(normalStr);
             const targetArr = Array.from(targetStyle);
@@ -359,11 +340,10 @@
             }).join('');
         }
 
-        // Generate names based on input
         function generateNames() {
             const inputVal = document.getElementById('nameInput').value.trim();
             const resultsGrid = document.getElementById('resultsGrid');
-            resultsGrid.innerHTML = ''; // Reset UI
+            resultsGrid.innerHTML = ''; 
 
             if (inputVal === '') {
                 resultsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 50px;">Kindly enter a name to generate styles...</div>`;
@@ -372,16 +352,12 @@
 
             let nameCount = 0;
 
-            // Generate font styles variations
             fonts.forEach(font => {
                 const fontConverted = convertToFont(inputVal, font.styled);
                 
-                // 1. Add raw font styling
                 createCard(fontConverted);
                 nameCount++;
 
-                // 2. Mix with premium symbol templates
-                // Randomly select 4 decoration patterns per font style to keep lists diverse & endless
                 const randomDecorations = shuffleArray([...decorationTemplates]).slice(0, 5);
                 randomDecorations.forEach(template => {
                     const styledWithName = template.replace("{name}", fontConverted);
@@ -390,7 +366,6 @@
                 });
             });
 
-            // 3. Plain text with symbols variations
             decorationTemplates.forEach(template => {
                 const plainStyled = template.replace("{name}", inputVal);
                 createCard(plainStyled);
@@ -398,7 +373,6 @@
             });
         }
 
-        // Helper function to create card HTML
         function createCard(styledName) {
             const resultsGrid = document.getElementById('resultsGrid');
             
@@ -415,7 +389,6 @@
             resultsGrid.appendChild(card);
         }
 
-        // Shuffle helper array
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -424,12 +397,10 @@
             return array;
         }
 
-        // Clipboard Copy Utility
         function copyToClipboard(text) {
             navigator.clipboard.writeText(text).then(() => {
                 showToast("Name copied to clipboard!");
             }).catch(err => {
-                // Fallback copying method
                 const textArea = document.createElement("textarea");
                 textArea.value = text;
                 document.body.appendChild(textArea);
@@ -444,7 +415,6 @@
             });
         }
 
-        // Show Custom VIP Toast Pop-up
         function showToast(message) {
             const toast = document.getElementById('toast');
             toast.querySelector('span').innerText = message;
@@ -454,7 +424,6 @@
             }, 2500);
         }
 
-        // Security escaping functions
         function escapeHtml(text) {
             return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
@@ -463,10 +432,8 @@
             return text.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"');
         }
 
-        // Trigger name generation on typing
         document.getElementById('nameInput').addEventListener('input', generateNames);
 
-        // Run initially on page load
         window.onload = generateNames;
     </script>
 </body>
